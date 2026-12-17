@@ -867,7 +867,7 @@ bool CanClearKiljaedenFireBloomWithImmunity(Player* bot, Unit* kiljaeden)
         return false;
 
     uint32 const spellId = GetSelfImmunitySpell(bot);
-    if (!spellId || !bot->HasSpell(spellId) || bot->GetSpellHistory()->HasCooldown(spellId))
+    if (!spellId || !bot->HasSpell(spellId) || GetSpellHistory(bot)->HasCooldown(spellId))
         return false;
 
     if (bot->getClass() != CLASS_ROGUE &&
@@ -1004,11 +1004,11 @@ Unit* GetKiljaedenControlledDragon(Player* bot)
 
 bool CastKiljaedenDragonSpell(Unit* dragon, uint32 spellId)
 {
-    if (!dragon || dragon->GetSpellHistory()->HasCooldown(spellId))
+    if (!dragon || GetSpellHistory(dragon)->HasCooldown(spellId))
         return false;
 
     dragon->CastSpell(dragon, spellId, true);
-    dragon->GetSpellHistory()->AddCooldown(
+    GetSpellHistory(dragon)->AddCooldown(
         spellId, 0, Milliseconds(GetManualCastCooldown(spellId)));
 
     // The core does not record a global cooldown for a triggered cast, so hold the dragon's other
@@ -1017,9 +1017,9 @@ bool CastKiljaedenDragonSpell(Unit* dragon, uint32 spellId)
     {
         for (uint32 otherSpellId : KILJAEDEN_DRAGON_SPELLS)
         {
-            if (otherSpellId != spellId && !dragon->GetSpellHistory()->HasCooldown(otherSpellId))
+            if (otherSpellId != spellId && !GetSpellHistory(dragon)->HasCooldown(otherSpellId))
             {
-                dragon->GetSpellHistory()->AddCooldown(
+                GetSpellHistory(dragon)->AddCooldown(
                     otherSpellId, 0, Milliseconds(globalCooldownMs));
             }
         }

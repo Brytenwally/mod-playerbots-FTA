@@ -73,5 +73,5 @@ bool DeathAndDecayCooldownTrigger::IsActive()
     if (!spellId)
         return true;
 
-    return bot->GetSpellHistory()->GetRemainingCooldown(spellId) >= 2000;
+    return GetSpellHistory(bot)->GetRemainingCooldown(spellId) >= 2000;
 }

@@ -540,7 +540,7 @@ uint32 GetReadyBerserkerDisarm(Player* bot)
     else if (botClass == CLASS_WARRIOR && bot->GetShapeshiftForm() == FORM_DEFENSIVESTANCE)
         spellId = Id(SwpSpells::SPELL_DISARM);
 
-    if (!spellId || !bot->HasSpell(spellId) || bot->GetSpellHistory()->HasCooldown(spellId))
+    if (!spellId || !bot->HasSpell(spellId) || GetSpellHistory(bot)->HasCooldown(spellId))
         return 0;
 
     return spellId;

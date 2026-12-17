@@ -70,7 +70,7 @@ bool ProwlTrigger::IsActive()
         return false;
 
     uint32 const prowlId = AI_VALUE2(uint32, "spell id", "prowl");
-    if (bot->GetSpellHistory()->HasCooldown(prowlId))
+    if (GetSpellHistory(bot)->HasCooldown(prowlId))
         return false;
 
     float distance = 30.f;

@@ -222,7 +222,7 @@ bool CastInnervateOnHealerAction::isPossible()
         return false;
 
     uint32 spellId = AI_VALUE2(uint32, "spell id", "innervate");
-    return spellId && !bot->GetSpellHistory()->HasCooldown(spellId);
+    return spellId && !GetSpellHistory(bot)->HasCooldown(spellId);
 }
 
 std::vector<NextAction> CastInnervateOnHealerAction::getPrerequisites()

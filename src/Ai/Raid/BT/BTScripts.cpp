@@ -91,7 +91,7 @@ public:
                 continue;
 
             // A stolen Rune Shield can still be up when the next is cast.
-            if (!player->HasSpell(spellsteal) || player->GetSpellHistory()->HasCooldown(spellsteal) ||
+            if (!player->HasSpell(spellsteal) || GetSpellHistory(player)->HasCooldown(spellsteal) ||
                 player->HasAura(Id(BtSpells::SPELL_RUNE_SHIELD)))
             {
                 continue;
@@ -183,7 +183,7 @@ private:
                 return false;
         }
 
-        return player->HasSpell(interrupt) && !player->GetSpellHistory()->HasCooldown(interrupt) &&
+        return player->HasSpell(interrupt) && !GetSpellHistory(player)->HasCooldown(interrupt) &&
             player->IsWithinCombatRange(malande, range) && player->IsWithinLOSInMap(malande);
     }
 };

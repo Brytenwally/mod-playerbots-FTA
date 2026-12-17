@@ -1539,7 +1539,7 @@ bool IccPutricideAbominationAction::TryRegurgitate(Unit* abo, Unit* target)
     if (!spellId)
         return false;
 
-    if (abo->GetSpellHistory()->HasCooldown(spellId))
+    if (GetSpellHistory(abo)->HasCooldown(spellId))
         return false;
 
     SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(spellId);
@@ -1557,7 +1557,7 @@ bool IccPutricideAbominationAction::TryRegurgitate(Unit* abo, Unit* target)
     targets.SetUnitTarget(target);
     spell->prepare(&targets);
 
-    abo->GetSpellHistory()->AddCooldown(spellId, 0, Milliseconds(1000));
+    GetSpellHistory(abo)->AddCooldown(spellId, 0, Milliseconds(1000));
     return true;
 }
 
@@ -1578,11 +1578,11 @@ bool IccPutricideAbominationAction::TryEatOoze(Unit* abo, Unit* puddle)
     if (!spellId)
         return true;
 
-    if (abo->GetSpellHistory()->HasCooldown(spellId))
+    if (GetSpellHistory(abo)->HasCooldown(spellId))
         return true;
 
     if (botAI->CanCastVehicleSpell(spellId, puddle) && botAI->CastVehicleSpell(spellId, puddle))
-        abo->GetSpellHistory()->AddCooldown(spellId, 0, Milliseconds(1000));
+        GetSpellHistory(abo)->AddCooldown(spellId, 0, Milliseconds(1000));
 
     return true;
 }
@@ -1652,11 +1652,11 @@ bool IccPutricideAbominationAction::Execute(Event /*event*/)
         if (abo)
         {
             uint32 msSpellId = AI_VALUE2(uint32, "vehicle spell id", "Mutated Slash");
-            if (msSpellId && !abo->GetSpellHistory()->HasCooldown(msSpellId) &&
+            if (msSpellId && !GetSpellHistory(abo)->HasCooldown(msSpellId) &&
                 botAI->CanCastVehicleSpell(msSpellId, slashTarget) &&
                 botAI->CastVehicleSpell(msSpellId, slashTarget))
             {
-                abo->GetSpellHistory()->AddCooldown(msSpellId, 0, Milliseconds(1000));
+                GetSpellHistory(abo)->AddCooldown(msSpellId, 0, Milliseconds(1000));
                 return true;
             }
         }

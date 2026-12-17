@@ -345,7 +345,7 @@ public:
             }
 
             if (player->HasAura(Id(SwpSpells::SPELL_SPELL_FURY)) ||
-                player->GetSpellHistory()->HasCooldown(spellsteal) || !player->HasSpell(spellsteal))
+                GetSpellHistory(player)->HasCooldown(spellsteal) || !player->HasSpell(spellsteal))
             {
                 continue;
             }

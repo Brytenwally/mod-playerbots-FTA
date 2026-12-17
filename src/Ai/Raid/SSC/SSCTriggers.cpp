@@ -294,7 +294,7 @@ bool LeotherasTheBlindTooManyChaosBlastStacksTrigger::IsActiveInEncounter()
         return false;
 
     if (bot->getClass() == CLASS_ROGUE &&
-        !bot->GetSpellHistory()->HasCooldown(Id(SscSpells::SPELL_CLOAK_OF_SHADOWS)))
+        !GetSpellHistory(bot)->HasCooldown(Id(SscSpells::SPELL_CLOAK_OF_SHADOWS)))
     {
         return true;
     }
@@ -344,7 +344,7 @@ bool LeotherasTheBlindHunterShouldMisdirectDemonFormTrigger::IsActiveInEncounter
         return false;
 
     if (!bot->HasAura(Id(SscSpells::SPELL_MISDIRECTION_AURA)) &&
-        bot->GetSpellHistory()->HasCooldown(Id(SscSpells::SPELL_MISDIRECTION)))
+        GetSpellHistory(bot)->HasCooldown(Id(SscSpells::SPELL_MISDIRECTION)))
     {
         return false;
     }

@@ -35,7 +35,7 @@
 #include "RtiTargetValue.h"
 #include "ShamanActions.h"
 #include "Spell.h"
-#include "SpellHistory.h"
+#include "PlayerbotSpellHistory.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "WarlockActions.h"
@@ -1378,7 +1378,7 @@ bool IsMisdirectionActive(Player* bot)
 
 bool CanUseMisdirection(Player* bot)
 {
-    return IsMisdirectionActive(bot) || !bot->GetSpellHistory()->HasCooldown(SPELL_MISDIRECTION);
+    return IsMisdirectionActive(bot) || !GetSpellHistory(bot)->HasCooldown(SPELL_MISDIRECTION);
 }
 
 bool MisdirectToTank(PlayerbotAI* botAI, Unit* enemy, Player* tank)

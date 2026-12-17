@@ -650,7 +650,7 @@ bool KiljaedenDragonBuffAndProtectRaidAction::ExecuteOutsideDarknessOfAThousandS
     Player* target = nullptr;
     for (uint32 const breathSpellId : { hasteSpellId, revitalizeSpellId })
     {
-        if (dragon->GetSpellHistory()->HasCooldown(breathSpellId))
+        if (GetSpellHistory(dragon)->HasCooldown(breathSpellId))
             continue;
 
         if (!spellId)

@@ -1083,7 +1083,7 @@ bool IsFelmystMassDispelReady(Player* bot)
 {
     uint32 const spellId = Id(SwpSpells::SPELL_MASS_DISPEL);
     SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(spellId);
-    if (!spellInfo || !bot->HasSpell(spellId) || bot->GetSpellHistory()->HasCooldown(spellId))
+    if (!spellInfo || !bot->HasSpell(spellId) || GetSpellHistory(bot)->HasCooldown(spellId))
         return false;
 
     return static_cast<int32>(bot->GetPower(POWER_MANA)) >=

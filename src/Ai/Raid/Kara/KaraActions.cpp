@@ -525,7 +525,7 @@ bool BigBadWolfRedHoodUseEscapeAbilityAction::isUseful()
 bool BigBadWolfRedHoodUseEscapeAbilityAction::Execute(Event /*event*/)
 {
     if (bot->getClass() == CLASS_HUNTER &&
-        !bot->GetSpellHistory()->HasCooldown(Id(KaraSpells::SPELL_FEIGN_DEATH)))
+        !GetSpellHistory(bot)->HasCooldown(Id(KaraSpells::SPELL_FEIGN_DEATH)))
     {
         return botAI->CanCastSpell(Id(KaraSpells::SPELL_FEIGN_DEATH), bot) &&
             botAI->CastSpell(Id(KaraSpells::SPELL_FEIGN_DEATH), bot);

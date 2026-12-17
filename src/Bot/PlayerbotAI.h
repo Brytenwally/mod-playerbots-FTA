@@ -22,7 +22,7 @@
 #include "PlayerbotSecurity.h"
 #include "PlayerbotTextMgr.h"
 #include "SpellAuras.h"
-#include "SpellHistory.h"
+#include "PlayerbotSpellHistory.h"
 #include "Util.h"
 #include "WorldPacket.h"
 #include <stack>

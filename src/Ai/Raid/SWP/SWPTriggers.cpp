@@ -268,7 +268,7 @@ bool FelmystEncapsulateOnMageOrPaladinTrigger::IsActiveInEncounter()
 bool FelmystEncapsulateTargetingRogueTrigger::IsActiveInEncounter()
 {
     if (bot->getClass() != CLASS_ROGUE || bot->HasAura(Id(SwpSpells::SPELL_ENCAPSULATE)) ||
-        bot->GetSpellHistory()->HasCooldown(Id(SwpSpells::SPELL_VANISH_RANK_1)))
+        GetSpellHistory(bot)->HasCooldown(Id(SwpSpells::SPELL_VANISH_RANK_1)))
     {
         return false;
     }
@@ -532,7 +532,7 @@ bool EredarTwinsShouldManagePetAggressionTrigger::IsActiveInEncounter()
 bool EredarTwinsConflagrationTargetingRogueTrigger::IsActiveInEncounter()
 {
     if (bot->getClass() != CLASS_ROGUE || bot->HasAura(Id(SwpSpells::SPELL_CONFLAGRATION)) ||
-        bot->GetSpellHistory()->HasCooldown(Id(SwpSpells::SPELL_VANISH_RANK_1)))
+        GetSpellHistory(bot)->HasCooldown(Id(SwpSpells::SPELL_VANISH_RANK_1)))
     {
         return false;
     }

@@ -8,7 +8,7 @@
 #define _PLAYERBOTS_DATABASE_H
 
 #include "DatabaseEnvFwd.h"
-#include "ModuleDatabasePool.h"
+#include "DatabaseWorkerPool.h"
 #include "MySQLConnection.h"
 #include "PreparedStatement.h"
 #include "Transaction.h"
@@ -132,45 +132,15 @@ public:
 using PlayerbotsDatabasePreparedStatement = PreparedStatement<PlayerbotsDatabaseConnection>;
 using PlayerbotsDatabaseTransaction = std::shared_ptr<Transaction<PlayerbotsDatabaseConnection>>;
 
-// Module-owned pool (see core ModuleDatabasePool): typed sugar so call sites read
-// exactly like the core DatabaseWorkerPool API.
-class PlayerbotsDatabasePool : public ModuleDatabasePool
+// From The Ashes core compatibility: the FTA core predates AzerothCore's ModuleDatabasePool, so the
+// playerbots pool is a DatabaseWorkerPool instantiated by the module itself
+// (PlayerbotsDatabaseWorkerPool.cpp). Its API is the one upstream call sites use.
+class PlayerbotsDatabasePool : public DatabaseWorkerPool<PlayerbotsDatabaseConnection>
 {
 public:
     PlayerbotsDatabasePreparedStatement* GetPreparedStatement(PlayerbotsDatabaseStatements index)
     {
-        return new PlayerbotsDatabasePreparedStatement(index, GetPreparedStatementParamCount(index));
-    }
-
-    using ModuleDatabasePool::DirectExecute;
-    using ModuleDatabasePool::Execute;
-    using ModuleDatabasePool::Query;
-
-    PlayerbotsDatabaseTransaction BeginTransaction()
-    {
-        return std::make_shared<Transaction<PlayerbotsDatabaseConnection>>();
-    }
-
-    void CommitTransaction(PlayerbotsDatabaseTransaction transaction)
-    {
-        ModuleDatabasePool::CommitTransaction(transaction);
-    }
-
-    void DirectCommitTransaction(PlayerbotsDatabaseTransaction transaction)
-    {
-        ModuleDatabasePool::DirectCommitTransaction(transaction);
-    }
-
-protected:
-    MySQLConnection* CreateConnection(MySQLConnectionInfo& connInfo) override
-    {
-        return new PlayerbotsDatabaseConnection(connInfo);
-    }
-
-    MySQLConnection* CreateAsyncConnection(ProducerConsumerQueue<SQLOperation*>* queue,
-        MySQLConnectionInfo& connInfo) override
-    {
-        return new PlayerbotsDatabaseConnection(queue, connInfo);
+        return DatabaseWorkerPool<PlayerbotsDatabaseConnection>::GetPreparedStatement(index);
     }
 };
 

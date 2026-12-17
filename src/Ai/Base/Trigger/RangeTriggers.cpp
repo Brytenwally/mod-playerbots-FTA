@@ -62,7 +62,7 @@ bool EnemyTooCloseForAutoShotTrigger::IsActive()
     if (!spellId)
         trapToCast = false;
 
-    if (spellId && bot->GetSpellHistory()->HasCooldown(spellId))
+    if (spellId && GetSpellHistory(bot)->HasCooldown(spellId))
         trapToCast = false;
 
     return !trapToCast && (target->GetVictim() != bot || target->isFrozen() || target->HasRootAura()) &&

@@ -480,7 +480,7 @@ uint32 MuruInterruptFelFireballAction::GetReadySpellLock(Creature* pet, Unit* fu
         if (!pet->HasSpell(spellLock))
             continue;
 
-        if (pet->GetSpellHistory()->HasCooldown(spellLock) ||
+        if (GetSpellHistory(pet)->HasCooldown(spellLock) ||
             !IsInSpellReach(pet, furyMage, spellLock) || !pet->IsWithinLOSInMap(furyMage))
         {
             return 0;
@@ -514,7 +514,7 @@ bool MuruInterruptFelFireballAction::CastWarriorInterrupt(Unit* furyMage)
         return botAI->CanCastSpell(pummel, furyMage) && botAI->CastSpell(pummel, furyMage);
 
     constexpr uint32 pummelRageCost = 100; // 10 rage
-    if (!bot->HasSpell(pummel) || bot->GetSpellHistory()->HasCooldown(pummel) ||
+    if (!bot->HasSpell(pummel) || GetSpellHistory(bot)->HasCooldown(pummel) ||
         bot->GetPower(POWER_RAGE) < pummelRageCost)
     {
         return false;
@@ -561,11 +561,11 @@ bool MuruVoidSpawnCastShadowBoltVolleyAction::Execute(Event /*event*/)
         return commandedAttack;
 
     constexpr uint32 volleySpellId = Id(SwpSpells::SPELL_SHADOW_BOLT_VOLLEY);
-    if (voidSpawn->GetSpellHistory()->HasCooldown(volleySpellId))
+    if (GetSpellHistory(voidSpawn)->HasCooldown(volleySpellId))
         return commandedAttack;
 
     voidSpawn->CastSpell(target, volleySpellId, true);
-    voidSpawn->GetSpellHistory()->AddCooldown(
+    GetSpellHistory(voidSpawn)->AddCooldown(
         volleySpellId, 0, Milliseconds(GetManualCastCooldown(volleySpellId)));
     return true;
 }
