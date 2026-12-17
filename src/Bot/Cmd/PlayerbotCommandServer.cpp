@@ -10,7 +10,7 @@
 #include <boost/asio.hpp>
 #include <boost/bind.hpp>
 #include <boost/smart_ptr.hpp>
-#include <boost/thread/thread.hpp>
+#include <thread> // FTA: std::thread, the core does not link Boost.Thread
 #include <cstdlib>
 
 using boost::asio::ip::tcp;
@@ -64,7 +64,7 @@ void server(Acore::Asio::IoContext& io_service, short port)
     {
         socket_ptr sock(new tcp::socket(io_service));
         a.accept(*sock);
-        boost::thread t(boost::bind(session, sock));
+        std::thread([sock]() { session(sock); }).detach();
     }
 }
 

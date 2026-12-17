@@ -23,10 +23,7 @@ bool AcceptResurrectAction::Execute(Event event)
     if (!_casterGuid)
         return false;
 
-    // The core refuses accepts during the corpse-reclaim delay and deletes the
-    // request; hold until the delay ends. The pending trigger re-runs this action.
-    if (bot->HasResurrectRequestTimer() && !bot->InArena() && bot->HasCorpseReclaimDelay())
-        return false;
+    // FTA: the core has no corpse-reclaim delay on resurrect accepts, so no hold is needed.
 
     WorldPacket packet(CMSG_RESURRECT_RESPONSE, 8 + 1);
     packet << _casterGuid;

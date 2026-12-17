@@ -45,7 +45,7 @@
 #include "World.h"
 #include "WorldSessionMgr.h"
 #include <algorithm>
-#include <boost/thread/thread.hpp>
+#include <thread> // FTA: std::thread, the core does not link Boost.Thread
 #include <cstdlib>
 #include <ctime>
 #include <iomanip>
@@ -64,7 +64,7 @@ void PrintStatsThread() { sRandomPlayerbotMgr.PrintStats(); }
 
 void activatePrintStatsThread()
 {
-    boost::thread t(PrintStatsThread);
+    std::thread t(PrintStatsThread);
     t.detach();
 }
 
@@ -72,7 +72,7 @@ void CheckBgQueueThread() { sRandomPlayerbotMgr.CheckBgQueue(); }
 
 void activateCheckBgQueueThread()
 {
-    boost::thread t(CheckBgQueueThread);
+    std::thread t(CheckBgQueueThread);
     t.detach();
 }
 
@@ -80,7 +80,7 @@ void CheckLfgQueueThread() { sRandomPlayerbotMgr.CheckLfgQueue(); }
 
 void activateCheckLfgQueueThread()
 {
-    boost::thread t(CheckLfgQueueThread);
+    std::thread t(CheckLfgQueueThread);
     t.detach();
 }
 
@@ -88,7 +88,7 @@ void CheckPlayersThread() { sRandomPlayerbotMgr.CheckPlayers(); }
 
 void activateCheckPlayersThread()
 {
-    boost::thread t(CheckPlayersThread);
+    std::thread t(CheckPlayersThread);
     t.detach();
 }
 
@@ -739,10 +739,9 @@ uint32 RandomPlayerbotMgr::AddRandomBots()
 
         for (uint32 accountId : rndBotTypeAccounts)
         {
-            CharacterDatabasePreparedStatement* stmt =
-                CharacterDatabase.GetPreparedStatement(CHAR_SEL_ACCOUNT_INFO_CHARS);
-            stmt->SetData(0, accountId);
-            PreparedQueryResult result = CharacterDatabase.Query(stmt);
+            // FTA: the core has no CHAR_SEL_ACCOUNT_INFO_CHARS; same columns (guid, name, account, race, class).
+            QueryResult result = CharacterDatabase.Query(
+                "SELECT guid, name, account, race, class FROM characters WHERE account = {}", accountId);
             if (!result)
                 continue;
 

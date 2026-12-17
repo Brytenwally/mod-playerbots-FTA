@@ -64,7 +64,7 @@ bool PlayerbotGuildMgr::SetGuildEmblem(uint32 guildId)
     br = urand(0, 7);
     st = urand(0, 180);
 
-    guild->HandleSetEmblem(EmblemInfo(st, cl, br, bc, bg));
+    guild->HandleSetEmblem(EmblemInfo(st, cl, br, bc, bg)); // FTA: session-free overload added to the core
     return true;
 }
 

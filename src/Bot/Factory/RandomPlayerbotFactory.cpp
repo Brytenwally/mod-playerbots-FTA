@@ -166,11 +166,20 @@ Player* RandomPlayerbotFactory::CreateRandomBot(WorldSession* session, uint8 cls
         return nullptr;
     }
 
+    // FTA: CharSections.dbc base section values (skin 0, face 1, facial hair 2, hair 3)
+    enum CharSectionType : uint32
+    {
+        SECTION_TYPE_SKIN = 0,
+        SECTION_TYPE_FACE = 1,
+        SECTION_TYPE_FACIAL_HAIR = 2,
+        SECTION_TYPE_HAIR = 3
+    };
+
     std::vector<uint8> skinColors, facialHairTypes;
     std::vector<std::pair<uint8, uint8>> faces, hairs;
     for (CharSectionsEntry const* charSection : sCharSectionsStore)
     {
-        if (charSection->RaceID != race || charSection->SexID != gender)
+        if (charSection->Race != race || charSection->Gender != gender)
             continue;
 
         switch (charSection->BaseSection)

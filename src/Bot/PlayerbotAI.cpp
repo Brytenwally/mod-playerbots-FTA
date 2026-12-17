@@ -2003,14 +2003,9 @@ bool PlayerbotAI::DoSpecificAction(std::string const name, Event event, bool sil
     return false;
 }
 
-bool PlayerbotAI::PlaySound(uint32 emote)
+bool PlayerbotAI::PlaySound(uint32 /*emote*/)
 {
-    if (EmotesTextSoundEntry const* soundEntry = FindTextSoundEmoteFor(emote, bot->getRace(), bot->getGender()))
-    {
-        bot->PlayDistanceSound(soundEntry->SoundId);
-        return true;
-    }
-
+    // FTA: the core does not load EmotesTextSound.dbc, so there is no emote sound to play.
     return false;
 }
 

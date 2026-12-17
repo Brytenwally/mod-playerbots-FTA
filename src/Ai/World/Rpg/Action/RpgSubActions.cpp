@@ -447,8 +447,8 @@ bool RpgTradeUsefulAction::Execute(Event /*event*/)
                 // bot->Say("End trade with" + chat->FormatWorldobject(player), (bot->GetTeamId() == TEAM_ALLIANCE ?
                 // LANG_COMMON : LANG_ORCISH));
                 WorldPacket p;
-                // The core counts an accept only when it echoes the partner's current offer version.
-                uint32 const offerVersion = player->GetTradeData() ? player->GetTradeData()->GetServerStateIndex() : 0;
+                // FTA: the core ignores the accept packet's offer version.
+                uint32 const offerVersion = 0;
                 p << offerVersion;
                 bot->GetSession()->HandleAcceptTradeOpcode(p);
             }

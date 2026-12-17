@@ -90,9 +90,10 @@ bool TradeAction::PlacePendingItems()
     _pendingText.clear();
 
     // The core deletes the trade data before the bot gets the cancel status.
-    // Thus an old offer can stay here. Put it only into a trade that this bot started.
+    // Thus an old offer can stay here. Put it only into an open trade.
+    // FTA: TradeData does not record who started the trade.
     TradeData const* tradeData = bot->GetTradeData();
-    if (!tradeData || !tradeData->IsInitiator())
+    if (!tradeData)
         return false;
 
     return Execute(Event("trade", text));

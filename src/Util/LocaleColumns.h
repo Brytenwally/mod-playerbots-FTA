@@ -43,8 +43,7 @@ std::vector<LocaleColumn> GetLocaleColumns(DatabasePool& db, std::string const& 
     for (uint8 i = LOCALE_koKR; i < TOTAL_LOCALES; ++i)
     {
         LocaleConstant const locale = LocaleConstant(i);
-        if (!IsLocaleRegistered(locale))
-            continue;
+        // FTA: the core has no module-registered locales; the column check below covers it.
 
         std::string column = columnName(locale);
         if (existing.contains(column))
