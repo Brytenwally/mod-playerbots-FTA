@@ -190,22 +190,30 @@ Player* RandomPlayerbotFactory::CreateRandomBot(WorldSession* session, uint8 cls
             case SECTION_TYPE_FACE:
                 faces.push_back(std::pair<uint8, uint8>(charSection->VariationIndex, charSection->ColorIndex));
                 break;
-            case SECTION_TYPE_FACIAL_HAIR:
-                facialHairTypes.push_back(charSection->VariationIndex);
-                break;
             case SECTION_TYPE_HAIR:
                 hairs.push_back(std::pair<uint8, uint8>(charSection->VariationIndex, charSection->ColorIndex));
                 break;
         }
     }
 
-    //uint8 skinColor = skinColors[urand(0, skinColors.size() - 1)]; //not used, line marked for removal.
-    std::pair<uint8, uint8> face = faces[urand(0, faces.size() - 1)];
-    std::pair<uint8, uint8> hair = hairs[urand(0, hairs.size() - 1)];
+    // FTA: facial hair styles come from CharacterFacialHairStyles.dbc (as NPCbots does). CharSections
+    // type 2 is only an extra texture layer that many races lack; picking from an empty list crashed.
+    for (CharacterFacialHairStylesEntry const* style : sCharacterFacialHairStylesStore)
+        if (style->Race == race && style->Gender == gender)
+            facialHairTypes.push_back(style->Variation);
+
+    // Never index an empty list: fall back to the default appearance (0) instead.
+    auto pickPair = [](std::vector<std::pair<uint8, uint8>> const& options)
+    { return options.empty() ? std::pair<uint8, uint8>(0, 0) : options[urand(0, options.size() - 1)]; };
+    std::pair<uint8, uint8> face = pickPair(faces);
+    std::pair<uint8, uint8> hair = pickPair(hairs);
+    if (faces.empty() || hairs.empty())
+        LOG_WARN("playerbots", "No CharSections face/hair data for race {} gender {}; using defaults", race, gender);
 
     bool excludeCheck = (race == RACE_TAUREN) || (race == RACE_DRAENEI) ||
                         (gender == GENDER_FEMALE && race != RACE_NIGHTELF && race != RACE_UNDEAD_PLAYER);
-    uint8 facialHair = excludeCheck ? 0 : facialHairTypes[urand(0, facialHairTypes.size() - 1)];
+    uint8 facialHair = (excludeCheck || facialHairTypes.empty()) ? 0
+                       : facialHairTypes[urand(0, facialHairTypes.size() - 1)];
 
     std::unique_ptr<CharacterCreateInfo> characterInfo = std::make_unique<CharacterCreateInfo>(
         name, race, cls, gender, face.second, face.first, hair.first, hair.second, facialHair);
