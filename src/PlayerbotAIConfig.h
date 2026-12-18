@@ -77,7 +77,7 @@ enum NewRpgStatus : int
 };
 
 // Classes playerbots can play: the stock WotLK classes. The FTA core also defines the Conquest of Azeroth classes
-// (Hero = 10, 12 to 32 up to MAX_CLASSES), which have no bot logic yet, so random bots are never made of them.
+// (12 to 32, up to MAX_CLASSES), which have no bot logic yet, so random bots are never made of them.
 constexpr uint8 PLAYERBOT_MAX_CLASSES = CLASS_DRUID + 1;
 
 #define MAX_SPECNO 20
