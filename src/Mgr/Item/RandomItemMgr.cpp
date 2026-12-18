@@ -1586,7 +1586,7 @@ void RandomItemMgr::InitWeaponProficiency()
         if (!skillId)
             continue; // ITEM_SUBCLASS_WEAPON_SPEAR, FISHING_POLE, OBSOLETE, etc.
 
-        for (uint8 cls = CLASS_WARRIOR; cls < MAX_CLASSES; ++cls)
+        for (uint8 cls = CLASS_WARRIOR; cls < PLAYERBOT_MAX_CLASSES; ++cls)
         {
             if (!((1u << (cls - 1)) & CLASSMASK_ALL_PLAYABLE))
                 continue;
@@ -1907,7 +1907,7 @@ void RandomItemMgr::BuildCacheEquip()
         if (!slots)
             continue;
 
-        for (uint8 clazz = CLASS_WARRIOR; clazz < MAX_CLASSES; ++clazz)
+        for (uint8 clazz = CLASS_WARRIOR; clazz < PLAYERBOT_MAX_CLASSES; ++clazz)
         {
             // skip non-playable classes
             if (((1u << (clazz - 1)) & CLASSMASK_ALL_PLAYABLE) == 0)

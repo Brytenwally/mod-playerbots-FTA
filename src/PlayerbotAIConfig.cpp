@@ -506,7 +506,7 @@ bool PlayerbotAIConfig::Initialize()
 
     LOG_INFO("server.loading", "Loading TalentSpecs...");
 
-    for (uint32 cls = 1; cls < MAX_CLASSES; ++cls)
+    for (uint32 cls = 1; cls < PLAYERBOT_MAX_CLASSES; ++cls)
     {
         if (cls == 10)
         {
